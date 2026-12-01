@@ -46,8 +46,8 @@ def f_gb(df, n_estimators, learning_rate, tuning=False):
         gb_model.fit(x_train, y_train)
         y_pred = gb_model.predict(x_test)
         
-        clf_report = sklearn.metrics.classification_report(y_test, y_pred)
-        clf_matrix = sklearn.metrics.confusion_matrix(y_test, y_pred)
+        clf_report = sklearn.metrics.classification_report(y_test, y_pred, labels = np.sort(np.unique(y)))
+        clf_matrix = sklearn.metrics.confusion_matrix(y_test, y_pred, labels = np.sort(np.unique(y)))
         macro_f1 = sklearn.metrics.f1_score(y_test, y_pred, average="macro")
         precision = sklearn.metrics.precision_score(y_test, y_pred, average='macro')
         recall = sklearn.metrics.recall_score(y_test, y_pred, average='macro')
